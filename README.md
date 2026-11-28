@@ -1,8 +1,13 @@
+<p align="center">
+  <img src="https://raw.githubusercontent.com/tf-scaleway-modules/.github/main/profile/assets/modules/tf-scaleway-mongodb-logo.png" alt="TF Scaleway MongoDB" width="600">
+</p>
+
 # Scaleway MongoDB Terraform Module
 
-[![Apache 2.0][apache-shield]][apache]
-[![Terraform][terraform-badge]][terraform-url]
-[![Scaleway Provider][scaleway-badge]][scaleway-url]
+[![License: Apache 2.0][apache-shield]][apache]
+[![OpenTofu | Terraform >= 1.11][terraform-badge]][terraform-url]
+[![Scaleway provider ~> 2.93][scaleway-badge]][scaleway-url]
+[![Latest release][release-badge]][release-url]
 
 A **production-ready** Terraform/OpenTofu module for one Scaleway Managed MongoDB instance: private network by default, public endpoint as an explicit opt-in, write-only ephemeral passwords, automated snapshots on by default, additional users with per-database roles, and manual snapshots with a mandatory expiry.
 
@@ -27,7 +32,7 @@ A **production-ready** Terraform/OpenTofu module for one Scaleway Managed MongoD
 
 ```hcl
 module "mongodb" {
-  source = "git::https://gitlab.com/leminnov/terraform/modules/scaleway-mongodb.git?ref=v1.0.0"
+  source = "git::https://github.com/tf-scaleway-modules/terraform-scaleway-mongodb.git?ref=v1.0.0"
 
   name            = "my-mongodb"
   node_type       = "MGDB-PLAY2-NANO"
@@ -58,7 +63,7 @@ module "mongodb" {
 
 ```hcl
 module "mongodb_restored" {
-  source = "git::https://gitlab.com/leminnov/terraform/modules/scaleway-mongodb.git?ref=v1.0.0"
+  source = "git::https://github.com/tf-scaleway-modules/terraform-scaleway-mongodb.git?ref=v1.0.0"
 
   name                     = "my-mongodb-restored"
   node_type                = "MGDB-PLAY2-NANO"
@@ -228,15 +233,19 @@ Changes are planned with [OpenSpec](https://github.com/Fission-AI/OpenSpec): `op
 
 Licensed under the Apache License, Version 2.0. See [LICENSE](LICENSE) for details.
 
+Copyright 2026 - This module is independently maintained and not affiliated with Scaleway.
+
 ## Disclaimer
 
-This module is provided "as is" without warranty. Always test in non-production environments first.
+This module is provided "as is" without warranty of any kind. Always test in non-production environments first.
 
 ---
 
+[apache-shield]: https://img.shields.io/badge/License-Apache%202.0-blue
 [apache]: https://opensource.org/licenses/Apache-2.0
-[apache-shield]: https://img.shields.io/badge/License-Apache%202.0-blue.svg
-[terraform-badge]: https://img.shields.io/badge/Terraform-%3E%3D1.11-623CE4
-[terraform-url]: https://www.terraform.io
-[scaleway-badge]: https://img.shields.io/badge/Scaleway%20Provider-%3E%3D2.93-4f0599
-[scaleway-url]: https://registry.terraform.io/providers/scaleway/scaleway/
+[terraform-badge]: https://img.shields.io/badge/OpenTofu%20%7C%20Terraform-%E2%89%A5%201.11-7B42BC
+[terraform-url]: https://opentofu.org
+[scaleway-badge]: https://img.shields.io/badge/Scaleway%20provider-~%3E%202.93-4F0599
+[scaleway-url]: https://registry.terraform.io/providers/scaleway/scaleway/latest
+[release-badge]: https://img.shields.io/github/v/release/tf-scaleway-modules/terraform-scaleway-mongodb?sort=semver&logo=github
+[release-url]: https://github.com/tf-scaleway-modules/terraform-scaleway-mongodb/releases
