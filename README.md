@@ -228,9 +228,11 @@ Changes are planned with [OpenSpec](https://github.com/Fission-AI/OpenSpec): `op
 
 Licensed under the Apache License, Version 2.0. See [LICENSE](LICENSE) for details.
 
+Copyright 2026 - This module is independently maintained and not affiliated with Scaleway.
+
 ## Disclaimer
 
-This module is provided "as is" without warranty. Always test in non-production environments first.
+This module is provided "as is" without warranty of any kind. Always test in non-production environments first.
 
 ---
 
