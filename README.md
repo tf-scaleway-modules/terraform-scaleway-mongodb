@@ -32,8 +32,8 @@ A **production-ready** Terraform/OpenTofu module for one Scaleway Managed MongoD
 
 ```hcl
 module "mongodb" {
-  source = "git::https://github.com/tf-scaleway-modules/terraform-scaleway-mongodb.git?ref=v1.0.0"
-
+  source  = "tf-scaleway-modules/mongodb/scaleway"
+  version = "~> 1.0"
   name            = "my-mongodb"
   node_type       = "MGDB-PLAY2-NANO"
   mongodb_version = "8.0"
@@ -63,8 +63,8 @@ module "mongodb" {
 
 ```hcl
 module "mongodb_restored" {
-  source = "git::https://github.com/tf-scaleway-modules/terraform-scaleway-mongodb.git?ref=v1.0.0"
-
+  source  = "tf-scaleway-modules/mongodb/scaleway"
+  version = "~> 1.0"
   name                     = "my-mongodb-restored"
   node_type                = "MGDB-PLAY2-NANO"
   restore_from_snapshot_id = module.mongodb.manual_snapshots["before_upgrade"].id
