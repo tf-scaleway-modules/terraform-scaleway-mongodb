@@ -8,8 +8,6 @@
 [![OpenTofu | Terraform >= 1.11][terraform-badge]][terraform-url]
 [![Scaleway provider ~> 2.93][scaleway-badge]][scaleway-url]
 [![Latest release][release-badge]][release-url]
-[![Pipeline status][pipeline-badge]][pipeline-url]
-[![GitHub mirror][github-badge]][github-url]
 
 A **production-ready** Terraform/OpenTofu module for one Scaleway Managed MongoDB instance: private network by default, public endpoint as an explicit opt-in, write-only ephemeral passwords, automated snapshots on by default, additional users with per-database roles, and manual snapshots with a mandatory expiry.
 
@@ -34,7 +32,7 @@ A **production-ready** Terraform/OpenTofu module for one Scaleway Managed MongoD
 
 ```hcl
 module "mongodb" {
-  source = "git::https://gitlab.com/leminnov/terraform/modules/scaleway-mongodb.git?ref=v1.0.0"
+  source = "git::https://github.com/tf-scaleway-modules/terraform-scaleway-mongodb.git?ref=v1.0.0"
 
   name            = "my-mongodb"
   node_type       = "MGDB-PLAY2-NANO"
@@ -65,7 +63,7 @@ module "mongodb" {
 
 ```hcl
 module "mongodb_restored" {
-  source = "git::https://gitlab.com/leminnov/terraform/modules/scaleway-mongodb.git?ref=v1.0.0"
+  source = "git::https://github.com/tf-scaleway-modules/terraform-scaleway-mongodb.git?ref=v1.0.0"
 
   name                     = "my-mongodb-restored"
   node_type                = "MGDB-PLAY2-NANO"
@@ -249,9 +247,5 @@ This module is provided "as is" without warranty of any kind. Always test in non
 [terraform-url]: https://opentofu.org
 [scaleway-badge]: https://img.shields.io/badge/Scaleway%20provider-~%3E%202.93-4F0599
 [scaleway-url]: https://registry.terraform.io/providers/scaleway/scaleway/latest
-[release-badge]: https://img.shields.io/gitlab/v/release/leminnov/terraform/modules/scaleway-mongodb?sort=semver&logo=gitlab
-[release-url]: https://gitlab.com/leminnov/terraform/modules/scaleway-mongodb/-/releases
-[pipeline-badge]: https://gitlab.com/leminnov/terraform/modules/scaleway-mongodb/badges/main/pipeline.svg
-[pipeline-url]: https://gitlab.com/leminnov/terraform/modules/scaleway-mongodb/-/pipelines?ref=main
-[github-badge]: https://img.shields.io/badge/GitHub-mirror-181717?logo=github
-[github-url]: https://github.com/tf-scaleway-modules/terraform-scaleway-mongodb
+[release-badge]: https://img.shields.io/github/v/release/tf-scaleway-modules/terraform-scaleway-mongodb?sort=semver&logo=github
+[release-url]: https://github.com/tf-scaleway-modules/terraform-scaleway-mongodb/releases
