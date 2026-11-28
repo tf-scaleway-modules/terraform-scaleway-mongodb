@@ -225,7 +225,7 @@ Changes are planned with [OpenSpec](https://github.com/Fission-AI/OpenSpec): `op
    mise run spec-validate
    ```
 5. Pre-commit hooks will automatically run on commit
-6. Submit a merge request
+6. Open a pull request against `main` (squash-merged; the PR title must follow Conventional Commits)
 
 [TESTING.md](TESTING.md) describes the unit suite and the integration run against a real Scaleway project.
 

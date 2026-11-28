@@ -28,18 +28,18 @@ mise run test     # tofu test
 
 The warning `public_endpoint_matches_instance` ("the instance is STILL PUBLIC") compares the input with the endpoint the provider keeps in state; the mock provider recomputes that block from the configuration, so the integration run covers it against the real provider.
 
-CI runs the suite in `validate:opentofu` on the OpenTofu versions of `.gitlab/release.yml`, and in the GitHub `validate-opentofu` job.
+CI runs the suite in the `validate-opentofu` job of `.github/workflows/ci.yml` and `release.yml`.
 
 ## Integration tests
 
-`tests/integration/` applies the module to a real Scaleway project in `fr-par`. `tests/integration/run.sh` is run by `mise run test-integration` and by the CI job `test:integration:scaleway` (`.gitlab/integration.yml`), never by the unit suite.
+`tests/integration/` applies the module to a real Scaleway project in `fr-par`. `tests/integration/run.sh` is run by `mise run test-integration` and by the GitHub workflow `.github/workflows/integration.yml`, never by the unit suite.
 
 | Mode | Keys | What it proves |
 |------|------|----------------|
 | `owner` | `SCW_ACCESS_KEY`, `SCW_SECRET_KEY`, `SCW_DEFAULT_PROJECT_ID` | Plan output, plan JSON and the unpacked plan file (every member of the zip is searched) hold none of the two random passwords; apply; the state holds none either; with the `scw` CLI the instance is `ready` with version, node type and number and the 24 h / 7 days schedule, the user `app` has `read_write` on `app`, the manual snapshot exists with its expiry; the SRV record of the endpoint resolves and the TLS handshake with its target verifies against `instance_certificate`; with `mongosh` installed, an authenticated ping over `mongodb+srv` and a write as `app` in `app` (through `tests/integration/ping.js`, which reads the host and credentials from the environment, never from argv); the second plan is empty; `public_endpoint = false` on the public instance warns that it is STILL PUBLIC; **restore step**: a second instance is created from the manual snapshot, is `ready` with the same version, accepts the admin credentials of the source, and its plan is empty; destroy, then a listing by prefix shows nothing left. |
 | `least` | `SCW_ACCESS_KEY_LEAST`, `SCW_SECRET_KEY_LEAST` (permission sets of [SECURITY.md](SECURITY.md)); skipped when unset | The same run with a key restricted to `MongoDBFullAccess` and `PrivateNetworksFullAccess` |
 
-Every run uses the name prefix `tfmod-mongodb-it-<suffix>` (CI pipeline ID or the epoch), tags `purpose=module-test`, and a state outside the repository. Cleanup runs on exit, interruption and failure; the resources carrying the prefix are only listed, never deleted by prefix. If a destroy fails, `run.sh` keeps the work directory with the state, prints its path and the leftovers, and exits non-zero.
+Every run uses the name prefix `tfmod-mongodb-it-<suffix>` (`RUN_SUFFIX`, the GitHub run id in CI, or the epoch), tags `purpose=module-test`, and a state outside the repository. Cleanup runs on exit, interruption and failure; the resources carrying the prefix are only listed, never deleted by prefix. If a destroy fails, `run.sh` keeps the work directory with the state, prints its path and the leftovers, and exits non-zero.
 
 A saved plan file may contain write-only values in Scaleway provider private data on other modules; this module's plan file was found clean, but treat plan files as secrets, never persist or upload them. State and plan JSON stay clean.
 
@@ -63,7 +63,7 @@ mise run test-integration
 
 ### In CI
 
-The job needs `SCW_ACCESS_KEY`, `SCW_SECRET_KEY` and `SCW_DEFAULT_PROJECT_ID` as CI/CD variables of the project (and optionally the `*_LEAST` pair), **protected, masked and scoped to the environment `scaleway-sandbox`** so that no other job (pre-commit, verify:changelog, create:release) receives them; a maintainer creates them, this repository does not. The job declares `environment: { name: scaleway-sandbox, action: access }`. Without them the job does not run. It runs on release tags, the weekly schedule and changes to `*.tf` or `tests/`, in the resource group `scaleway-sandbox`, with a 60 minute timeout, and `create:release` waits for it when it runs.
+The workflow needs `SCW_ACCESS_KEY`, `SCW_SECRET_KEY` and `SCW_DEFAULT_PROJECT_ID` (and optionally the `*_LEAST` pair) as **environment secrets** of the GitHub environment `scaleway-sandbox` (Settings > Environments), with the environment secrets `SCW_ACCESS_KEY`, `SCW_SECRET_KEY` and `SCW_DEFAULT_PROJECT_ID` (and optionally `SCW_ACCESS_KEY_LEAST` and `SCW_SECRET_KEY_LEAST`), deployment branches and tags restricted to `main` and `v*` tags, pointing at a dedicated sandbox project, so that no other job receives them; a maintainer creates them, this repository does not. The job declares `environment: scaleway-sandbox`. Without the owner keys it prints `SKIPPED` and does nothing. It runs on release tags, pushes to `main` that change `*.tf` or `tests/`, the weekly schedule and manual dispatch, **never on pull requests**, one run at a time (`concurrency: scaleway-sandbox`), with a 60 minute timeout.
 
 ## Examples
 

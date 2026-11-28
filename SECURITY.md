@@ -1,5 +1,12 @@
 # Security
 
+## Reporting a vulnerability
+
+Do not open a public issue. Report it privately through
+[GitHub private vulnerability reporting](https://github.com/tf-scaleway-modules/terraform-scaleway-mongodb/security/advisories/new).
+See the [organization security policy](https://github.com/tf-scaleway-modules/.github/blob/main/SECURITY.md)
+for scope and response times.
+
 ## What lands in state
 
 | Item | In state | In plan file | Mitigation |
@@ -43,4 +50,4 @@ To attach the instance to an existing Private Network, `MongoDBFullAccess` plus 
 | Secret | Who | Procedure |
 |--------|-----|-----------|
 | Admin and user passwords | The module consumer | Set a new value in the ephemeral input and increment `password_version` |
-| Integration sandbox keys (`SCW_ACCESS_KEY`, `SCW_SECRET_KEY`, `*_LEAST`) | A maintainer | Create the new API key in the sandbox Project, replace the CI variables (protected, masked and scoped to the environment `scaleway-sandbox`), run a pipeline, then delete the old key |
+| Integration sandbox keys (`SCW_ACCESS_KEY`, `SCW_SECRET_KEY`, `*_LEAST`) | A maintainer | Create the new API key in the sandbox Project, replace the environment secrets of the GitHub environment `scaleway-sandbox` (restricted to `main` and `v*` tags), run the integration workflow, then delete the old key |

@@ -3,8 +3,8 @@
 ## Project
 OpenTofu (>= 1.11.0) and Terraform (>= 1.11.0) module: one Scaleway Managed MongoDB instance
 with its additional users, automated snapshot schedule and manual snapshots. Published
-on GitLab at `gitlab.com/leminnov/terraform/modules/scaleway-mongodb`;
-consumers pin a git tag. Planning uses OpenSpec (`openspec/`; `openspec/specs/` is
+on GitHub at `github.com/tf-scaleway-modules/terraform-scaleway-mongodb` (the source of truth; GitLab is a read-only backup mirror);
+consumers pin a Registry version or a git tag. Planning uses OpenSpec (`openspec/`; `openspec/specs/` is
 the current contract). Engineering
 standards live in the `quality`, `repository` and `terraform` OpenSpec stores, the single
 source of truth; this file only routes to them.
