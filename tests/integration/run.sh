@@ -7,7 +7,7 @@
 #
 # Environment (never printed, never passed as an argument):
 #   SCW_ACCESS_KEY, SCW_SECRET_KEY, SCW_DEFAULT_PROJECT_ID   credentials of the mode, read by tofu and scw
-#   RUN_SUFFIX   optional, default CI_PIPELINE_ID or the epoch
+#   RUN_SUFFIX   optional, default the CI run id or the epoch
 #
 # One run, region fr-par, smallest sizes: plan (the random passwords must appear
 # nowhere in the plan JSON or the plan file), apply, server-side assertions with

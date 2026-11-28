@@ -184,11 +184,11 @@ No output SHALL be sensitive. `instance_certificate` is the public certificate o
 - **THEN** validation succeeds
 
 ### Requirement: CI jobs
-`.gitlab/release.yml` SHALL define `validate:opentofu` (including `tofu test`), `validate:terraform`, `validate:examples`, `validate:tflint` and `security:trivy`, and `create:release` SHALL list them, `pre-commit`, `validate:specs`, `verify:changelog` and `test:integration:scaleway` in `needs:`. The GitHub workflows SHALL run the same checks. Every trivy finding is fixed or justified in `.trivyignore.yaml`.
+`.github/workflows/ci.yml` SHALL define `validate-opentofu` (including `tofu test`), `validate-terraform`, `validate-examples`, `validate-tflint`, `security-trivy`, `pre-commit` and `openspec`, and the `create-release` job of `release.yml` SHALL list the validation, scan and `verify-changelog` jobs in `needs:`. GitHub is the source of truth; a workflow pushes `main` and the `v*` tags to the read-only GitLab backup mirror. Every trivy finding is fixed or justified in `.trivyignore.yaml`.
 
 #### Scenario: Failing unit test blocks the release
-- **WHEN** a unit test fails on a tag pipeline
-- **THEN** `create:release` does not run
+- **WHEN** a unit test fails on a tag workflow run
+- **THEN** `create-release` does not run
 
 #### Scenario: Unit suite without credentials
 - **WHEN** `tofu test` runs with no Scaleway credentials
@@ -206,7 +206,7 @@ No output SHALL be sensitive. `instance_certificate` is the public certificate o
 - **THEN** `tofu test` runs the suite
 
 ### Requirement: Integration suite
-`tests/integration/` SHALL hold a root fixture (`main.tf`, `providers.tf`) and `run.sh`, run by `mise run test-integration` and the CI job `test:integration:scaleway`. Every run SHALL use the prefix `tfmod-mongodb-it-<suffix>` (pipeline id, else epoch), apply, assert with `scw`, require an empty second plan, destroy through `trap cleanup EXIT INT TERM`, and only list what still carries the prefix. Test passwords are random, 24+ characters, via `TF_VAR_*`, never in argv.
+`tests/integration/` SHALL hold a root fixture (`main.tf`, `providers.tf`) and `run.sh`, run by `mise run test-integration` and the workflow `.github/workflows/integration.yml`. Every run SHALL use the prefix `tfmod-mongodb-it-<suffix>` (`RUN_SUFFIX`, else epoch), apply, assert with `scw`, require an empty second plan, destroy through `trap cleanup EXIT INT TERM`, and only list what still carries the prefix. Test passwords are random, 24+ characters, via `TF_VAR_*`, never in argv.
 
 #### Scenario: Failure during assertions
 - **WHEN** a server-side assertion fails
@@ -233,7 +233,7 @@ No output SHALL be sensitive. `instance_certificate` is the public certificate o
 - **THEN** `run.sh` runs `mongosh --nodb --file ping.js`, and the script reads the host and credentials from `process.env`, so neither the password nor a connection string with credentials appears in argv; without `mongosh` the ping is reported as skipped
 
 ### Requirement: Integration modes and credentials
-Mode `owner` SHALL use `SCW_ACCESS_KEY`, `SCW_SECRET_KEY` and `SCW_DEFAULT_PROJECT_ID`; mode `least` SHALL use `SCW_ACCESS_KEY_LEAST` and `SCW_SECRET_KEY_LEAST` and print `SKIPPED` when they are unset. The CI job SHALL run only when the owner variables are set. The suite never creates IAM keys.
+Mode `owner` SHALL use `SCW_ACCESS_KEY`, `SCW_SECRET_KEY` and `SCW_DEFAULT_PROJECT_ID`; mode `least` SHALL use `SCW_ACCESS_KEY_LEAST` and `SCW_SECRET_KEY_LEAST` and print `SKIPPED` when they are unset. The integration workflow SHALL do nothing but print `SKIPPED` unless the owner secrets are set, and SHALL never run on pull requests. The suite never creates IAM keys.
 
 #### Scenario: Least-privilege keys absent
 - **WHEN** `SCW_ACCESS_KEY_LEAST` is not set

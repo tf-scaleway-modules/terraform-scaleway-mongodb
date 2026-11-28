@@ -29,9 +29,9 @@ context: |
   private network by default (public endpoint opt-in, TLS always on), with
   automated snapshots on by default, and, on that instance, additional users
   with per-database roles and manual snapshots with a mandatory expiry. The
-  instance can be restored from a snapshot. Published on GitLab
-  (leminnov/terraform/modules/scaleway-mongodb); consumers pin a git tag
-  (?ref=vX.Y.Z). Apache-2.0. The first release is v1.0.0.
+  instance can be restored from a snapshot. Published on GitHub
+  (tf-scaleway-modules/terraform-scaleway-mongodb; GitLab is a read-only backup
+  mirror); consumers pin a Registry version or a git tag (?ref=vX.Y.Z). Apache-2.0. The first release is v1.0.0.
 
   Stack: HCL only. required_version >= 1.11.0 (write-only arguments).
   Provider pinned with ~> in versions.tf: scaleway/scaleway ~> 2.93. Every
