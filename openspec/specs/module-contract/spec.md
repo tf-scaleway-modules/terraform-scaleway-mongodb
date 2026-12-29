@@ -184,7 +184,7 @@ No output SHALL be sensitive. `instance_certificate` is the public certificate o
 - **THEN** validation succeeds
 
 ### Requirement: CI jobs
-`.github/workflows/ci.yml` SHALL define `validate-opentofu` (including `tofu test`), `validate-terraform`, `validate-examples`, `validate-tflint`, `security-trivy`, `pre-commit` and `openspec`, and the `create-release` job of `release.yml` SHALL list the validation, scan and `verify-changelog` jobs in `needs:`. GitHub is the source of truth; a workflow pushes `main` and the `v*` tags to the read-only GitLab backup mirror. Every trivy finding is fixed or justified in `.trivyignore.yaml`.
+`ci.yml` SHALL run (shared workflows) `validate-opentofu` (including `tofu test`), `validate-terraform`, `validate-examples`, `validate-tflint`, `security-trivy`, `pre-commit` and `openspec`, and the `create-release` job of `release.yml` SHALL list the validation, scan and `verify-changelog` jobs in `needs:`. GitHub is the source of truth; a workflow pushes `main` and the `v*` tags to the read-only GitLab backup mirror. Every trivy finding is fixed or justified in `.trivyignore.yaml`.
 
 #### Scenario: Failing unit test blocks the release
 - **WHEN** a unit test fails on a tag workflow run
