@@ -129,14 +129,14 @@ Managed MongoDB is available in `fr-par` only.
 ## Requirements
 
 | Name | Version |
-|------|---------|
+| ---- | ------- |
 | <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.11.0 |
 | <a name="requirement_scaleway"></a> [scaleway](#requirement\_scaleway) | ~> 2.93 |
 
 ## Providers
 
 | Name | Version |
-|------|---------|
+| ---- | ------- |
 | <a name="provider_scaleway"></a> [scaleway](#provider\_scaleway) | ~> 2.93 |
 
 ## Modules
@@ -146,7 +146,7 @@ No modules.
 ## Resources
 
 | Name | Type |
-|------|------|
+| ---- | ---- |
 | [scaleway_mongodb_instance.this](https://registry.terraform.io/providers/scaleway/scaleway/latest/docs/resources/mongodb_instance) | resource |
 | [scaleway_mongodb_snapshot.this](https://registry.terraform.io/providers/scaleway/scaleway/latest/docs/resources/mongodb_snapshot) | resource |
 | [scaleway_mongodb_user.this](https://registry.terraform.io/providers/scaleway/scaleway/latest/docs/resources/mongodb_user) | resource |
@@ -154,7 +154,7 @@ No modules.
 ## Inputs
 
 | Name | Description | Type | Default | Required |
-|------|-------------|------|---------|:--------:|
+| ---- | ----------- | ---- | ------- | :------: |
 | <a name="input_admin_user"></a> [admin\_user](#input\_admin\_user) | Initial admin user: `name` and `password_version` (default 1, increment it with a new `admin_user_password` to rotate). Required unless `restore_from_snapshot_id` is set, and then it must be null; must be set together with `admin_user_password`. | <pre>object({<br/>    name             = string<br/>    password_version = optional(number, 1)<br/>  })</pre> | `null` | no |
 | <a name="input_admin_user_password"></a> [admin\_user\_password](#input\_admin\_user\_password) | Password of the initial admin user, sent through the write-only `password_wo` argument so it never lands in the state or the plan (OpenTofu/Terraform 1.11 or later). Provide it from an ephemeral source or `TF_VAR_admin_user_password`; bump `admin_user.password_version` to apply a new value. 12 to 63 characters with an uppercase letter, a lowercase letter, a digit and a special character. | `string` | `null` | no |
 | <a name="input_manual_snapshots"></a> [manual\_snapshots](#input\_manual\_snapshots) | Map of manual snapshots, keyed by a stable reference used for resource addressing (renaming a key recreates the snapshot). `expires_at` is mandatory, in UTC RFC 3339 (`2027-06-30T00:00:00Z`) and at most one year ahead; `name` is generated when null. Snapshots outlive the instance until they expire. | <pre>map(object({<br/>    name       = optional(string)<br/>    expires_at = string<br/>  }))</pre> | `{}` | no |
@@ -176,7 +176,7 @@ No modules.
 ## Outputs
 
 | Name | Description |
-|------|-------------|
+| ---- | ----------- |
 | <a name="output_connection_host"></a> [connection\_host](#output\_connection\_host) | DNS name of the endpoint to connect to: the private endpoint when there is one, else the public endpoint, else null. It has SRV and TXT records but no A record: use a mongodb+srv:// connection string with TLS. |
 | <a name="output_connection_port"></a> [connection\_port](#output\_connection\_port) | TCP port of the endpoint of connection\_host, null when the instance has no endpoint. |
 | <a name="output_instance_certificate"></a> [instance\_certificate](#output\_instance\_certificate) | The PEM-encoded public TLS certificate of the instance, to verify the connection (not a secret). |
